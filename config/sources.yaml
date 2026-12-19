@@ -1,0 +1,58 @@
+# Source configuration for the collection stage. Add or change sources here;
+# collector code should not need to change.
+github_releases:
+  repositories:
+    - repo: gabledata/opengrep
+      name: Gable (opengrep)
+      tool: Gable
+    - repo: gabledata/recap
+      name: Gable (recap)
+      tool: Gable
+    - repo: entropy-data/entropy-data-ce
+      name: Data Mesh Manager (Entropy Data)
+      tool: Data Mesh Manager
+    - repo: schemathesis/schemathesis
+      name: Schemathesis
+      tool: Schemathesis
+    - repo: bitol-io/open-data-contract-standard
+      name: OpenDataContract
+      tool: OpenDataContract
+    - repo: json-schema-org/json-schema-spec
+      name: JSON Schema
+      tool: JSON Schema
+    - repo: protocolbuffers/protobuf
+      name: Protobuf
+      tool: Protobuf
+
+rss:
+  feeds:
+    - name: Data Engineering Weekly
+      url: https://www.dataengineeringweekly.com/feed
+    - name: Confluent blog
+      url: https://www.confluent.io/feed/
+    - name: InfoQ AI, ML and Data Engineering
+      url: https://feed.infoq.com/ai-ml-data-eng/
+    - name: Chad Sanderson newsletter (Gable)
+      url: https://dataproducts.substack.com/feed
+      tool: Gable
+
+hackernews:
+  search_terms:
+    - data contract
+    - data contracts
+    - schema registry
+    - breaking change schema
+    - Gable data contracts
+    - Schemathesis
+    - OpenDataContract
+    - JSON Schema
+    - Protobuf
+    - Data Mesh Manager
+    - Entropy Data
+
+arxiv:
+  search_terms:
+    - data contract
+    - schema evolution
+    - data mesh
+    - schema compatibility

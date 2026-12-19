@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Raw collection item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "source_type",
+    "source_name",
+    "tool",
+    "title",
+    "url",
+    "published_at",
+    "collected_at",
+    "author",
+    "text",
+    "extra"
+  ],
+  "properties": {
+    "id": {"type": "string"},
+    "source_type": {
+      "type": "string",
+      "enum": ["github_release", "rss", "hackernews", "arxiv", "reddit", "web"]
+    },
+    "source_name": {"type": "string"},
+    "tool": {"type": ["string", "null"]},
+    "title": {"type": "string"},
+    "url": {"type": "string", "format": "uri"},
+    "published_at": {"type": ["string", "null"], "format": "date-time"},
+    "collected_at": {"type": "string", "format": "date-time"},
+    "author": {"type": ["string", "null"]},
+    "text": {"type": "string"},
+    "extra": {"type": "object"}
+  }
+}
