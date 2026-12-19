@@ -12,3 +12,6 @@ data/raw/
 
 # Cleaned data
 data/cleaned/
+
+# Database
+data/*.db
