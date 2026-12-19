@@ -5,15 +5,16 @@ from pathlib import Path
 
 # Catégories de thème : à valider avec l'équipe
 CATEGORIES = {
-"CI/CD": ["ci/cd", "continuous integration", "pipeline",
-"breaking change", "github actions", "deployment"],
-"Data Mesh": ["data mesh", "data product", "domain ownership"],
-"Schema & Validation": ["json schema", "protobuf", "schema registry",
-"schema evolution", "validation"],
-"Data Quality": ["data quality", "observability", "anomaly"],
-"Standards": ["opendatacontract", "open data contract", "odcs",
-"specification", "standard"],
+    "CI/CD": ["ci/cd", "continuous integration", "breaking change",
+              "github actions"],
+    "Data Mesh": ["data mesh", "data product", "domain ownership"],
+    "Schema & Validation": ["json schema", "protobuf", "schema registry",
+                            "schema evolution"],
+    "Data Quality": ["data quality", "data observability"],
+    "Standards": ["opendatacontract", "open data contract", "odcs"],
 }
+
+MIN_SCORE = 3  # un mot du titre (compté 3 fois) ou 3 mots dans le texte
 
 # Les 6 outils surveillés
 TOOLS = {
@@ -52,24 +53,25 @@ def classify(item):
     full = (title + " ") * 3 + text
 
     result = item.copy()
+    source = item.get("source_type")
 
-    category, _ = best_match(full, CATEGORIES)
+    category, score = best_match(full, CATEGORIES)
 
-    # Si aucun mot-clé ne correspond, on regarde la source
-    if category is None:
-        source = item.get("source_type")
+    if source == "arxiv":
+        category = "Recherche"
+    elif category is None or score < MIN_SCORE:
         if source == "github_release":
             category = "Nouvelles versions"
-        elif source == "arxiv":
-            category = "Recherche"
         elif source == "hackernews":
             category = "Hors sujet"
+        elif source == "rss":
+            category = "Newsletter"
         else:
             category = "Autre"
     result["category"] = category
 
     if not result.get("tool"):
-        tool= best_match(full, TOOLS)[0]
+        tool, _ = best_match(full, TOOLS)
         result["tool"] = tool
 
     return result
