@@ -15,3 +15,6 @@ data/cleaned/
 
 # Classified data
 data/classified
+
+# Database
+data/*.db
