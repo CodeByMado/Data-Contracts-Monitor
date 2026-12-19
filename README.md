@@ -89,3 +89,30 @@ The available categories are:
 - `Autre`
 
 The six monitored tools are JSON Schema, Protobuf, OpenDataContract, Gable, Data Mesh Manager, and Schemathesis.
+
+
+## Website
+
+The website is a static page in `docs/` (HTML, CSS, JavaScript). It reads `docs/data/site_data.json`, which is exported from the SQLite database.
+
+Full pipeline, in order:
+
+```bash
+python -m collector.run --source all --out data/raw
+python -m cleaning.clean_data
+python -m classifier.classify
+python -m warehouse.ingest
+python -m alerts.runner
+python -m web.export_site_data
+```
+
+Open the site locally (a small local server is needed so the browser can read the JSON file):
+
+```bash
+cd docs
+python -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+To put the site online: GitHub repository > Settings > Pages > Deploy from a branch > `main` / `/docs`.
