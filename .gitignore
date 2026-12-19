@@ -19,5 +19,5 @@ data/classified
 # Database
 data/*.db
 
-# Math 3 analysis results
+# Analysed data
 data/analysis/
