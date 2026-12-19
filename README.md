@@ -54,8 +54,6 @@ python -m pytest -q
 
 ## Categorize collected data
 
-The categorization stage is responsible for sorting cleaned articles and news items into useful topics. This part is assigned to Lina.
-
 Run the classifier after the cleaning stage:
 
 ```bash
@@ -90,6 +88,34 @@ The available categories are:
 
 The six monitored tools are JSON Schema, Protobuf, OpenDataContract, Gable, Data Mesh Manager, and Schemathesis.
 
+## Analyze categorized data
+
+Run the analysis after the categorization stage:
+
+```bash
+python -m analysis.analyze
+```
+
+The analyzer reads `data/classified/classified_items.jsonl` and writes the analysis results to:
+
+```text
+data/analysis/analysis_results.json
+```
+
+The analysis includes:
+
+- the total number of articles;
+- counts by category, tool, and source;
+- counts by day, week, and month;
+- activity trends based on the latest two recorded days;
+- category and tool trends based on the latest two recorded weeks;
+- an automatic summary of the main category, tool, and source.
+
+Run the analysis tests:
+
+```bash
+python -m pytest -q tests/test_analysis.py
+```
 
 ## Website
 
@@ -101,6 +127,7 @@ Full pipeline, in order:
 python -m collector.run --source all --out data/raw
 python -m cleaning.clean_data
 python -m classifier.classify
+python -m analysis.analyze
 python -m warehouse.ingest
 python -m alerts.runner
 python -m web.export_site_data
