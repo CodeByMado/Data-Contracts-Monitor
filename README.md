@@ -51,3 +51,41 @@ To run all project tests, including collection and cleaning tests:
 ```bash
 python -m pytest -q
 ```
+
+## Categorize collected data
+
+The categorization stage is responsible for sorting cleaned articles and news items into useful topics. This part is assigned to Lina.
+
+Run the classifier after the cleaning stage:
+
+```bash
+python -m classifier.classify
+```
+
+The classifier reads `data/cleaned/cleaned_items.jsonl` and writes the categorized items to:
+
+```text
+data/classified/classified_items.jsonl
+```
+
+For each item, the classifier:
+
+- adds a `category` field based on keywords in the title and text;
+- detects the corresponding monitored tool in the `tool` field;
+- gives extra weight to keywords found in the title;
+- assigns a default category when no relevant topic is found.
+
+The available categories are:
+
+- `CI/CD`
+- `Data Mesh`
+- `Schema & Validation`
+- `Data Quality`
+- `Standards`
+- `Nouvelles versions`
+- `Newsletter`
+- `Recherche`
+- `Hors sujet`
+- `Autre`
+
+The six monitored tools are JSON Schema, Protobuf, OpenDataContract, Gable, Data Mesh Manager, and Schemathesis.

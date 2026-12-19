@@ -12,3 +12,6 @@ data/raw/
 
 # Cleaned data
 data/cleaned/
+
+# Classified data
+data/classified
