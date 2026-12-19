@@ -1,8 +1,14 @@
+# Python & Virtual Environment
 .venv/
 venv/
 __pycache__/
 .pytest_cache/
 .env
+
+# Raw data
 data/raw/
 !data/sample/
 !data/sample/**
+
+# Cleaned data
+data/cleaned/

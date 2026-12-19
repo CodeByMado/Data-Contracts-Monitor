@@ -31,3 +31,23 @@ python -m collector.run --source all --out data/raw
 ```
 
 Raw JSONL files are written to `data/raw/`.
+
+## Clean collected data
+
+After collection, run the cleaning stage:
+
+```bash
+python -m cleaning.clean_data
+```
+
+The cleaner reads every JSONL file in `data/raw/`, removes duplicate or unusable records, removes HTML from titles and text, and writes the result to:
+
+```text
+data/cleaned/cleaned_items.jsonl
+```
+
+To run all project tests, including collection and cleaning tests:
+
+```bash
+python -m pytest -q
+```
