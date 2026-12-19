@@ -85,26 +85,26 @@ def save_cleaned_data(records, output_path):
         for record in records:
             file.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-
 def main():
     project_dir = Path(__file__).resolve().parent.parent
+    raw_dir = project_dir / "data" / "raw"
     sample_dir = project_dir / "data" / "sample"
 
-    input_files = [
-        "arxiv.jsonl",
-        "github_release.jsonl",
-        "hackernews.jsonl",
-        "rss.jsonl"
-    ]
+    if raw_dir.exists() and list(raw_dir.glob("*.jsonl")):
+        input_dir = raw_dir
+        print("Using collected raw data.")
+    else:
+        input_dir = sample_dir
+        print("Using sample data.")
+
+    input_files = sorted(input_dir.glob("*.jsonl"))
 
     all_records = []
 
-    for filename in input_files:
-        file_path = sample_dir / filename
+    for file_path in input_files:
         records = load_data(file_path)
         all_records.extend(records)
-
-        print(f"{filename}: {len(records)} records loaded")
+        print(f"{file_path.name}: {len(records)} records loaded")
 
     cleaned_records = clean_records(all_records)
     unique_records = remove_duplicates(cleaned_records)
@@ -117,7 +117,5 @@ def main():
     print(f"Records after cleaning: {len(unique_records)}")
     print(f"Duplicates and unusable records removed: {len(all_records) - len(unique_records)}")
     print(f"Output saved to: {output_path}")
-
-
 if __name__ == "__main__":
     main()
